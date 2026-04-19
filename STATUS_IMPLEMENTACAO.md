@@ -8,8 +8,8 @@ Metodologia: Test-Driven Development (TDD) - Red-Green-Refactor
 
 ## Status Atual
 **FASE:** 2 (Modelos de Dados e Schemas) - Em andamento
-**Ciclo TDD:** Quarto ciclo completo (QueryResponse)
-**Próximo:** ParentChunk schema
+**Ciclo TDD:** Quinto ciclo completo (ParentChunk)
+**Próximo:** ChildChunk schema
 
 ## O Que Já Foi Implementado
 
@@ -28,14 +28,14 @@ Metodologia: Test-Driven Development (TDD) - Red-Green-Refactor
 - ✅ `test_structure.py` para validação da estrutura
 - ✅ Dependências de desenvolvimento instaladas
 
-### 5. Quarto Schema - QueryResponse (Dia 2 - COMPLETO)
-- ✅ **RED Phase:** Testes TDD escritos primeiro (`test_query_response_tdd.py`)
+### 6. Quinto Schema - ParentChunk (Dia 2 - COMPLETO)
+- ✅ **RED Phase:** Testes TDD escritos primeiro (`test_parent_chunk_tdd.py`)
 - ✅ **GREEN Phase:** Implementação do schema em `schemas.py`
-  - `QueryResponse` com campos: query, contexts (list[RetrievedContext]), total_results, processing_time_ms, search_type
-  - `RetrievedContext` sub-schema com campos: document_id, parent_id, text, relevance_score, metadata, chunk_type
-- ✅ **Testes funcionais:** 12 testes passando em `test_query_response.py`
+  - `ParentChunk` com campos: document_id, chunk_id, text, token_count (700-800), metadata, child_chunk_ids, embedding_vector
+  - Validações: token_count (700-800), campos não vazios, valores padrão
+- ✅ **Testes funcionais:** 15 testes passando em `test_parent_chunk.py`
 - ✅ **REFACTOR Phase:** Testes TDD atualizados para GREEN phase, arquivos de teste atualizados
-- ✅ **Cobertura:** 100% dos arquivos atuais (104 statements)
+- ✅ **Cobertura:** 100% dos arquivos atuais (136 statements)
 
 ### 5. Arquivos Criados (atualizado)
 ```
@@ -43,7 +43,7 @@ fisher_info/
 ├── fisher_info/
 │   ├── app/
 │   │   ├── models/
-│   │   │   └── schemas.py          # IngestRequest, QueryRequest, IngestResponse, QueryResponse, RetrievedContext implementados
+│   │   │   └── schemas.py          # IngestRequest, QueryRequest, IngestResponse, QueryResponse, RetrievedContext, ParentChunk implementados
 │   │   └── (outros diretórios vazios)
 ├── tests/
 │   ├── unit/
@@ -107,27 +107,28 @@ class RetrievedContext(BaseModel):
 
 ## Resumo do Progresso Atual
 
-### Schemas Implementados (4/6 - 67%)
+### Schemas Implementados (5/7 - 71%)
 1. ✅ **IngestRequest** - Requisição de ingestão de documentos
 2. ✅ **QueryRequest** - Requisição de consulta ao sistema RAG  
 3. ✅ **IngestResponse** - Resposta da ingestão de documentos
 4. ✅ **QueryResponse** - Resposta de consulta com `RetrievedContext` sub-schema
+5. ✅ **ParentChunk** - Chunk pai (700-800 tokens)
 
-### Schemas Pendentes (2/6 - 33%)
-5. ⏳ **ParentChunk** - Chunk pai (700-800 tokens)
+### Schemas Pendentes (2/7 - 29%)
 6. ⏳ **ChildChunk** - Chunk filho (150-250 tokens)
+7. ⏳ **EmbeddingResult** - Resultado de embedding (opcional)
 
 ### Metodologia TDD
-- **Ciclos completos:** 4/6 schemas
+- **Ciclos completos:** 5/7 schemas
 - **Testes escritos antes do código:** Sempre (RED phase)
 - **Código mínimo para passar testes:** Sempre (GREEN phase)
 - **Refatoração mantendo testes:** Sempre (REFACTOR phase)
 
 ### Qualidade do Código
-- **Cobertura de testes:** 100% (104 statements)
-- **Testes funcionais:** 30/30 passando
-- **Testes TDD:** 6/21 passando (15 skipped como documentação)
-- **Warnings:** 19 warnings do Pydantic V1 (deferidos para batch fix)
+- **Cobertura de testes:** 100% (136 statements)
+- **Testes funcionais:** 45/45 passando
+- **Testes TDD:** 11/27 passando (16 skipped como documentação)
+- **Warnings:** 22 warnings do Pydantic V1 (deferidos para batch fix)
 
 ## Problemas Identificados
 1. **Pydantic V1 style deprecated:** Usando `@validator` e `class Config` do V1
@@ -137,15 +138,14 @@ class RetrievedContext(BaseModel):
 ## Próximos Passos (Conforme Plano TDD)
 
 ### Imediato (Continuar FASE 2)
-1. **ParentChunk schema** - Próximo no plano
-   - Campos: chunk_id, document_id, text, metadata, token_count, embedding
-   - Validações: token_count entre 700-800 tokens
-
-2. **ChildChunk schema** - Após ParentChunk
+1. **ChildChunk schema** - Próximo no plano (150-250 tokens)
    - Campos: chunk_id, parent_id, text, metadata, token_count, embedding
    - Validações: token_count entre 150-250 tokens
 
-3. **Migração Pydantic V2** - Corrigir warnings (batch fix após todos schemas)
+2. **EmbeddingResult schema** - Após ChildChunk
+   - Campos: chunk_id, vector, model_name, dimensions
+
+3. **Pydantic V2 migration** - Batch fix para 22 warnings
 
 ### Médio Prazo (FASE 3)
 4. **Utilitários Core** - Parsing de documentos

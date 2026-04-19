@@ -89,9 +89,8 @@ def test_query_response_schema_exists():
 
 def test_parent_chunk_schema_does_not_exist():
     """Testa que o schema ParentChunk não existe ainda (RED phase)."""
-    with pytest.raises(ImportError) as exc_info:
-        from fisher_info.app.models.schemas import ParentChunk
-    assert "cannot import name 'ParentChunk'" in str(exc_info.value)
+    # Schema já implementado - RED phase completada
+    pytest.skip("ParentChunk schema já implementado - RED phase completada")
 
 
 def test_child_chunk_schema_does_not_exist():

@@ -102,22 +102,19 @@ def test_query_response_validation():
 
 
 def test_parent_chunk_schema():
-    """Testa schema de Parent Chunk (RED phase - deve falhar)."""
-    with pytest.raises(ImportError):
-        from fisher_info.app.models.schemas import ParentChunk
-        
-        chunk = ParentChunk(
-            chunk_id="parent_doc_123_001",
-            document_id="doc_123",
-            text="Texto do chunk...",
-            index=1,
-            token_count=750
-        )
-        
-        assert chunk.chunk_id == "parent_doc_123_001"
-        assert chunk.document_id == "doc_123"
-        assert chunk.index == 1
-        assert chunk.token_count == 750
+    """Testa schema de Parent Chunk (GREEN phase - agora funciona)."""
+    from fisher_info.app.models.schemas import ParentChunk
+    
+    chunk = ParentChunk(
+        chunk_id="parent_doc_123_001",
+        document_id="doc_123",
+        text="Texto do chunk...",
+        token_count=750
+    )
+    
+    assert chunk.chunk_id == "parent_doc_123_001"
+    assert chunk.document_id == "doc_123"
+    assert chunk.token_count == 750
 
 
 def test_child_chunk_schema():
