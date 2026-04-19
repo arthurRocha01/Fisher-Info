@@ -272,5 +272,72 @@ class ParentChunk(BaseModel):
         }
 
 
+class ChildChunk(BaseModel):
+    """Schema para um child chunk (150-250 tokens)."""
+    
+    parent_id: str = Field(..., description="ID do parent chunk associado")
+    chunk_id: str = Field(..., description="ID único do child chunk")
+    text: str = Field(..., description="Texto do child chunk (150-250 tokens)")
+    token_count: int = Field(..., description="Contagem de tokens no texto")
+    metadata: Dict[str, Any] = Field(default_factory=dict, description="Metadados do chunk")
+    embedding_vector: Optional[list[float]] = Field(None, description="Vetor de embeddings (opcional)")
+    document_id: str = Field(..., description="ID do documento original (herdado do parent)")
+    
+    @validator('parent_id')
+    def validate_parent_id_not_empty(cls, v):
+        """Valida que parent_id não é vazio."""
+        if not v or not v.strip():
+            raise ValueError("parent_id não pode ser vazio")
+        return v.strip()
+    
+    @validator('chunk_id')
+    def validate_chunk_id_not_empty(cls, v):
+        """Valida que chunk_id não é vazio."""
+        if not v or not v.strip():
+            raise ValueError("chunk_id não pode ser vazio")
+        return v.strip()
+    
+    @validator('text')
+    def validate_text_not_empty(cls, v):
+        """Valida que texto não é vazio."""
+        if not v or not v.strip():
+            raise ValueError("text não pode ser vazio")
+        return v.strip()
+    
+    @validator('token_count')
+    def validate_token_count_range(cls, v):
+        """Valida que token_count está entre 150 e 250 tokens."""
+        if v < 150:
+            raise ValueError("token_count deve ser pelo menos 150 tokens")
+        if v > 250:
+            raise ValueError("token_count não pode exceder 250 tokens")
+        return v
+    
+    @validator('document_id')
+    def validate_document_id_not_empty(cls, v):
+        """Valida que document_id não é vazio."""
+        if not v or not v.strip():
+            raise ValueError("document_id não pode ser vazio")
+        return v.strip()
+    
+    class Config:
+        """Configuração do modelo."""
+        schema_extra = {
+            "example": {
+                "parent_id": "parent_doc_123_001",
+                "chunk_id": "child_parent_001_001",
+                "text": "Paris é a capital da França, conhecida mundialmente por seus monumentos icônicos como a Torre Eiffel, o Arco do Triunfo e a Catedral de Notre-Dame. A cidade é um importante centro cultural, político e econômico da Europa, situada às margens do rio Sena.",
+                "token_count": 200,
+                "metadata": {
+                    "source": "wikipedia_pt",
+                    "language": "portuguese",
+                    "section": "overview"
+                },
+                "embedding_vector": None,
+                "document_id": "doc_123"
+            }
+        }
+
+
 # Outros schemas serão implementados nos próximos ciclos TDD
-# class ChildChunk(BaseModel): ...
+# class EmbeddingResult(BaseModel): ...

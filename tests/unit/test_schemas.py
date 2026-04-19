@@ -93,11 +93,28 @@ def test_parent_chunk_schema_does_not_exist():
     pytest.skip("ParentChunk schema já implementado - RED phase completada")
 
 
-def test_child_chunk_schema_does_not_exist():
-    """Testa que o schema ChildChunk não existe ainda (RED phase)."""
-    with pytest.raises(ImportError) as exc_info:
-        from fisher_info.app.models.schemas import ChildChunk
-    assert "cannot import name 'ChildChunk'" in str(exc_info.value)
+def test_child_chunk_schema_exists():
+    """Testa que o schema ChildChunk existe."""
+    from fisher_info.app.models.schemas import ChildChunk
+    assert ChildChunk.__name__ == "ChildChunk"
+
+
+def test_child_chunk_has_correct_fields():
+    """Testa que ChildChunk tem os campos corretos."""
+    from fisher_info.app.models.schemas import ChildChunk
+    from pydantic import BaseModel
+    
+    assert issubclass(ChildChunk, BaseModel)
+    
+    # Verifica campos obrigatórios
+    fields = ChildChunk.__fields__
+    assert "parent_id" in fields
+    assert "chunk_id" in fields
+    assert "text" in fields
+    assert "token_count" in fields
+    assert "metadata" in fields
+    assert "embedding_vector" in fields
+    assert "document_id" in fields
 
 
 if __name__ == "__main__":

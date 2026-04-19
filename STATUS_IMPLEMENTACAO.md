@@ -7,9 +7,9 @@ Data: 19/04/2026
 Metodologia: Test-Driven Development (TDD) - Red-Green-Refactor
 
 ## Status Atual
-**FASE:** 2 (Modelos de Dados e Schemas) - Em andamento
-**Ciclo TDD:** Quinto ciclo completo (ParentChunk)
-**Próximo:** ChildChunk schema
+**FASE:** 2 (Modelos de Dados e Schemas) - **COMPLETADA**
+**Ciclo TDD:** Sexto ciclo completo (ChildChunk)
+**Próximo:** Iniciar FASE 3 (Utilitários Core)
 
 ## O Que Já Foi Implementado
 
@@ -43,7 +43,7 @@ fisher_info/
 ├── fisher_info/
 │   ├── app/
 │   │   ├── models/
-│   │   │   └── schemas.py          # IngestRequest, QueryRequest, IngestResponse, QueryResponse, RetrievedContext, ParentChunk implementados
+│   │   │   └── schemas.py          # IngestRequest, QueryRequest, IngestResponse, QueryResponse, RetrievedContext, ParentChunk, ChildChunk implementados
 │   │   └── (outros diretórios vazios)
 ├── tests/
 │   ├── unit/
@@ -125,10 +125,10 @@ class RetrievedContext(BaseModel):
 - **Refatoração mantendo testes:** Sempre (REFACTOR phase)
 
 ### Qualidade do Código
-- **Cobertura de testes:** 100% (136 statements)
-- **Testes funcionais:** 45/45 passando
-- **Testes TDD:** 11/27 passando (16 skipped como documentação)
-- **Warnings:** 22 warnings do Pydantic V1 (deferidos para batch fix)
+- **Cobertura de testes:** 100% (173 statements)
+- **Testes funcionais:** 63/63 passando
+- **Testes TDD:** 33/51 passando (18 skipped como documentação)
+- **Warnings:** 31 warnings do Pydantic V1 (deferidos para batch fix)
 
 ## Problemas Identificados
 1. **Pydantic V1 style deprecated:** Usando `@validator` e `class Config` do V1
@@ -137,18 +137,24 @@ class RetrievedContext(BaseModel):
 
 ## Próximos Passos (Conforme Plano TDD)
 
-### Imediato (Continuar FASE 2)
-1. **ChildChunk schema** - Próximo no plano (150-250 tokens)
-   - Campos: chunk_id, parent_id, text, metadata, token_count, embedding
-   - Validações: token_count entre 150-250 tokens
+### Imediato (Iniciar FASE 3)
+1. **FASE 3.1 - Utilitários de parsing de documentos**
+   - Suporte a PDF, DOCX, TXT, HTML
+   - Funções de extração de texto e metadados
 
-2. **EmbeddingResult schema** - Após ChildChunk
-   - Campos: chunk_id, vector, model_name, dimensions
+2. **FASE 3.2 - Algoritmo Parent-Child chunking**
+   - Divisão hierárquica de documentos
+   - Geração automática de ParentChunk e ChildChunk
 
-3. **Pydantic V2 migration** - Batch fix para 22 warnings
+3. **FASE 3.3 - Funções de hashing e normalização**
+   - Hash de documentos para detecção de duplicatas
+   - Normalização de texto (lowercase, remoção de stopwords)
 
-### Médio Prazo (FASE 3)
-4. **Utilitários Core** - Parsing de documentos
+### Futuro (Batch Fix)
+4. **Migração Pydantic V2** - Após FASE 3
+   - Converter `@validator` para `@field_validator`
+   - Converter `class Config` para `model_config = ConfigDict`
+   - Atualizar métodos `.dict()` para `.model_dump()`
 5. **Algoritmo Parent-Child chunking**
 6. **Integrações externas** (OpenAI, BM25, Cross-Encoder)
 

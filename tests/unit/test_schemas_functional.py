@@ -118,23 +118,24 @@ def test_parent_chunk_schema():
 
 
 def test_child_chunk_schema():
-    """Testa schema de Child Chunk (RED phase - deve falhar)."""
-    with pytest.raises(ImportError):
-        from fisher_info.app.models.schemas import ChildChunk
-        
-        chunk = ChildChunk(
-            chunk_id="child_abc_123",
-            parent_id="parent_doc_123_001",
-            document_id="doc_123",
-            text="Texto do child chunk...",
-            index=1,
-            token_count=200
-        )
-        
-        assert chunk.chunk_id == "child_abc_123"
-        assert chunk.parent_id == "parent_doc_123_001"
-        assert chunk.document_id == "doc_123"
-        assert chunk.token_count == 200
+    """Testa schema de Child Chunk (GREEN phase - deve passar)."""
+    from fisher_info.app.models.schemas import ChildChunk
+    
+    chunk = ChildChunk(
+        chunk_id="child_abc_123",
+        parent_id="parent_doc_123_001",
+        document_id="doc_123",
+        text="Texto do child chunk...",
+        token_count=200
+    )
+    
+    assert chunk.chunk_id == "child_abc_123"
+    assert chunk.parent_id == "parent_doc_123_001"
+    assert chunk.document_id == "doc_123"
+    assert chunk.text == "Texto do child chunk..."
+    assert chunk.token_count == 200
+    assert chunk.metadata == {}
+    assert chunk.embedding_vector is None
 
 
 if __name__ == "__main__":
