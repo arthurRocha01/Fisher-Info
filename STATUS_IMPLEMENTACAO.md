@@ -190,6 +190,12 @@ python -m pytest tests/unit/test_ingest_request.py -v  # Testes atuais
 python -m pytest tests/unit/ --cov=fisher_info         # Cobertura
 ```
 
----
+## Status do Git
+- Repositório Git: Inicializado e configurado
+- Branch atual: main
+- Commits: 1 (f339565 - Initial commit: Project structure, schemas, and TDD implementation)
+- Arquivos rastreados: 33 arquivos
+- Estado: working tree clean
 
+---
 *Este arquivo é atualizado a cada ciclo TDD completo ou mudança significativa no projeto.*
