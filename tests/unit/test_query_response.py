@@ -295,7 +295,7 @@ def test_query_response_serialization():
     assert response_dict["contexts"][0]["document_id"] == "doc_123"
     
     # Serializa para JSON
-    response_json = response.json()
+    response_json = response.model_dump_json()
     assert "test query" in response_json
     assert "doc_123" in response_json
     

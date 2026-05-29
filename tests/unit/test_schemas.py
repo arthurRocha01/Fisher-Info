@@ -87,12 +87,6 @@ def test_query_response_schema_exists():
     assert response.total_results == 10
 
 
-def test_parent_chunk_schema_does_not_exist():
-    """Testa que o schema ParentChunk não existe ainda (RED phase)."""
-    # Schema já implementado - RED phase completada
-    pytest.skip("ParentChunk schema já implementado - RED phase completada")
-
-
 def test_child_chunk_schema_exists():
     """Testa que o schema ChildChunk existe."""
     from fisher_info.app.models.schemas import ChildChunk
@@ -107,7 +101,7 @@ def test_child_chunk_has_correct_fields():
     assert issubclass(ChildChunk, BaseModel)
     
     # Verifica campos obrigatórios
-    fields = ChildChunk.__fields__
+    fields = ChildChunk.model_fields
     assert "parent_id" in fields
     assert "chunk_id" in fields
     assert "text" in fields

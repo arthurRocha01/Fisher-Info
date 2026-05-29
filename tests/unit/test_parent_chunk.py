@@ -193,7 +193,7 @@ def test_parent_chunk_child_chunk_ids_update():
 
 def test_parent_chunk_example_from_schema():
     """Testa o exemplo definido no schema."""
-    example = ParentChunk.Config.schema_extra["example"]
+    example = ParentChunk.model_config["json_schema_extra"]["example"]
     chunk = ParentChunk(**example)
     
     assert chunk.document_id == "doc_123"
