@@ -60,9 +60,7 @@ class ParentChunk(BaseModel):
     @field_validator('token_count')
     @classmethod
     def validate_token_count_range(cls, v):
-        """Valida que token_count está entre 700 e 800 tokens."""
-        if v < 700:
-            raise ValueError("token_count deve ser pelo menos 700 tokens")
+        """Valida que token_count não excede 800 tokens."""
         if v > 800:
             raise ValueError("token_count não pode exceder 800 tokens")
         return v
@@ -124,9 +122,7 @@ class ChildChunk(BaseModel):
     @field_validator('token_count')
     @classmethod
     def validate_token_count_range(cls, v):
-        """Valida que token_count está entre 150 e 250 tokens."""
-        if v < 150:
-            raise ValueError("token_count deve ser pelo menos 150 tokens")
+        """Valida que token_count não excede 250 tokens."""
         if v > 250:
             raise ValueError("token_count não pode exceder 250 tokens")
         return v

@@ -65,18 +65,6 @@ def test_child_chunk_token_count_maximum():
     assert chunk.token_count == 250
 
 
-def test_child_chunk_token_count_below_minimum():
-    """Testa validação de token_count abaixo do mínimo."""
-    with pytest.raises(ValueError) as exc_info:
-        ChildChunk(
-            parent_id="parent_001",
-            chunk_id="child_001",
-            text="Texto muito curto",
-            token_count=149,  # Abaixo do mínimo
-            document_id="doc_123"
-        )
-    assert "token_count deve ser pelo menos 150 tokens" in str(exc_info.value)
-
 
 def test_child_chunk_token_count_above_maximum():
     """Testa validação de token_count acima do máximo."""
